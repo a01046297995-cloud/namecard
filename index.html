@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>홍길동 | 평촌아이티</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --brand: #e8173a;
+    --brand-dark: #c4102e;
+    --ink: #1c1c1e;
+    --muted: #6b6b73;
+    --line: #ececf0;
+    --bg: #f4f4f6;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--bg);
+    font-family: "Pretendard", -apple-system, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    color: var(--ink);
+  }
+  .card {
+    width: 100%;
+    max-width: 380px;
+    background: var(--card);
+    border-radius: 20px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px rgba(0,0,0,.08);
+    overflow: hidden;
+  }
+  .top {
+    position: relative;
+    padding: 36px 28px 28px;
+    border-top: 6px solid var(--brand);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+  .brand img { width: 40px; height: auto; display: block; }
+  .brand span { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+  .name {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+  .title {
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .info {
+    border-top: 1px solid var(--line);
+    padding: 20px 28px;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .row .icon {
+    flex: none;
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: #fdecef;
+    color: var(--brand);
+    display: grid; place-items: center;
+  }
+  .row .label { font-size: 12px; color: var(--muted); }
+  .row .value { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0 28px 28px;
+  }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    height: 46px;
+    border-radius: 12px;
+    font: inherit; font-size: 15px; font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    transition: background .15s, transform .05s;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn:hover { background: #f7f7f9; }
+  .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .btn.primary:hover { background: var(--brand-dark); }
+  .btn.wide { grid-column: 1 / -1; }
+  .btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <section class="top">
+      <div class="brand">
+        <img alt="평촌아이티 로고" src="data:image/png;base64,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">
+        <span>평촌아이티</span>
+      </div>
+      <h1 class="name">홍길동</h1>
+      <p class="title">사원</p>
+    </section>
+
+    <section class="info">
+      <a class="row" href="tel:01012345678">
+        <span class="icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </span>
+        <span>
+          <span class="label">연락처</span><br>
+          <span class="value">010-1234-5678</span>
+        </span>
+      </a>
+    </section>
+
+    <section class="actions">
+      <a class="btn primary" href="tel:01012345678">전화하기</a>
+      <a class="btn" href="sms:01012345678">문자 보내기</a>
+      <button class="btn wide" id="saveContact" type="button">연락처 저장</button>
+    </section>
+  </main>
+
+<script>
+  document.getElementById('saveContact').addEventListener('click', function () {
+    var vcard = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:홍;길동;;;',
+      'FN:홍길동',
+      'ORG:평촌아이티',
+      'TITLE:사원',
+      'TEL;TYPE=CELL:010-1234-5678',
+      'END:VCARD'
+    ].join('\r\n');
+    var blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '홍길동.vcf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+</script>
+</body>
+</html>
