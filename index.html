@@ -105,6 +105,126 @@
   .btn.primary:hover { background: var(--brand-dark); }
   .btn.wide { grid-column: 1 / -1; }
   .btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+  /* ===== Kinetic effects ===== */
+  body { perspective: 1200px; overflow-x: hidden; }
+
+  /* 3D tilt + glare */
+  .card {
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s;
+    will-change: transform;
+    animation: cardIn .9s cubic-bezier(.2,.9,.25,1.15) both;
+  }
+  .card.is-tilting { transition: transform .08s linear, box-shadow .3s; }
+  .card.is-tilting { box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 24px 48px rgba(0,0,0,.14); }
+  .card::after {
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,.55), rgba(255,255,255,0) 55%);
+    mix-blend-mode: soft-light;
+    opacity: 0;
+    transition: opacity .4s;
+  }
+  .card.is-tilting::after { opacity: 1; }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(40px) rotateX(18deg) scale(.94); }
+    to   { opacity: 1; transform: translateY(0) rotateX(0) scale(1); }
+  }
+
+  /* brand-color top bar sweep */
+  .top { border-top: none; }
+  .top::before {
+    content: "";
+    position: absolute; left: 0; top: 0;
+    height: 6px; width: 100%;
+    background: linear-gradient(90deg, var(--brand), #ff5a74, var(--brand));
+    background-size: 200% 100%;
+    transform-origin: left;
+    animation: barIn .8s .25s cubic-bezier(.7,0,.2,1) both, barFlow 4s 1.2s linear infinite;
+  }
+  @keyframes barIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes barFlow { to { background-position: -200% 0; } }
+
+  /* logo pop + gentle float */
+  .brand img { animation: logoPop .7s .35s cubic-bezier(.3,1.6,.5,1) both, logoFloat 3.5s 1.2s ease-in-out infinite; }
+  @keyframes logoPop {
+    from { opacity: 0; transform: scale(0) rotate(-180deg); }
+    to   { opacity: 1; transform: scale(1) rotate(0); }
+  }
+  @keyframes logoFloat {
+    0%,100% { transform: translateY(0) rotate(0); }
+    50%     { transform: translateY(-3px) rotate(-4deg); }
+  }
+
+  /* staggered reveal */
+  .reveal { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(.45s + var(--i, 0) * .1s); }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); filter: blur(4px); }
+    to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+
+  /* name letters */
+  .name .ch {
+    display: inline-block;
+    animation: charIn .6s cubic-bezier(.3,1.5,.5,1) both;
+    animation-delay: calc(.55s + var(--c) * .08s);
+  }
+  @keyframes charIn {
+    from { opacity: 0; transform: translateY(.6em) rotate(12deg) scale(.6); }
+    to   { opacity: 1; transform: none; }
+  }
+  .name:hover .ch { animation: charWave .5s ease both; animation-delay: calc(var(--c) * .06s); }
+  @keyframes charWave {
+    0%,100% { transform: none; }
+    40% { transform: translateY(-8px); color: var(--brand); }
+  }
+
+  /* phone icon ring on hover */
+  .row:hover .icon svg { animation: ring .6s ease; }
+  @keyframes ring {
+    0%,100% { transform: rotate(0); }
+    20% { transform: rotate(-18deg); } 40% { transform: rotate(16deg); }
+    60% { transform: rotate(-10deg); } 80% { transform: rotate(6deg); }
+  }
+  .row .icon { transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+  .row:hover .icon { transform: scale(1.12); }
+
+  /* button lift + ripple + magnetic */
+  .btn { position: relative; overflow: hidden; transition: background .15s, transform .25s cubic-bezier(.3,1.6,.5,1), box-shadow .25s; }
+  .btn:hover { transform: translate(var(--mx, 0), calc(var(--my, 0px) - 2px)); box-shadow: 0 6px 16px rgba(0,0,0,.08); }
+  .btn.primary:hover { box-shadow: 0 8px 20px rgba(232,23,58,.35); }
+  .btn:active { transform: scale(.96); }
+  .ripple {
+    position: absolute; border-radius: 50%;
+    width: 10px; height: 10px; margin: -5px 0 0 -5px;
+    background: currentColor; opacity: .25;
+    pointer-events: none;
+    animation: ripple .6s ease-out forwards;
+  }
+  @keyframes ripple { to { transform: scale(40); opacity: 0; } }
+
+  /* toast */
+  .toast {
+    position: fixed; left: 50%; bottom: 32px;
+    transform: translate(-50%, 20px);
+    background: var(--ink); color: #fff;
+    padding: 10px 18px; border-radius: 999px;
+    font-size: 14px; font-weight: 500;
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s, transform .4s cubic-bezier(.3,1.6,.5,1);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .card { transform: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -114,11 +234,11 @@
         <img alt="평촌아이티 로고" src="data:image/png;base64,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">
         <span>평촌아이티</span>
       </div>
-      <h1 class="name">홍길동</h1>
-      <p class="title">사원</p>
+      <h1 class="name" aria-label="홍길동">홍길동</h1>
+      <p class="title reveal" style="--i:3">사원</p>
     </section>
 
-    <section class="info">
+    <section class="info reveal" style="--i:4">
       <a class="row" href="tel:01012345678">
         <span class="icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -131,12 +251,116 @@
     </section>
 
     <section class="actions">
-      <a class="btn primary" href="tel:01012345678">전화하기</a>
-      <a class="btn" href="sms:01012345678">문자 보내기</a>
-      <button class="btn wide" id="saveContact" type="button">연락처 저장</button>
+      <a class="btn primary reveal" style="--i:5" href="tel:01012345678">전화하기</a>
+      <a class="btn reveal" style="--i:6" href="sms:01012345678">문자 보내기</a>
+      <button class="btn wide reveal" style="--i:7" id="saveContact" type="button">연락처 저장</button>
     </section>
   </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var card = document.querySelector('.card');
+
+    // 1) 이름 글자 분리
+    var name = document.querySelector('.name');
+    var text = name.textContent;
+    name.textContent = '';
+    Array.prototype.forEach.call(text, function (ch, i) {
+      var s = document.createElement('span');
+      s.className = 'ch';
+      s.setAttribute('aria-hidden', 'true');
+      s.style.setProperty('--c', i);
+      s.textContent = ch;
+      name.appendChild(s);
+    });
+
+    // reveal 애니메이션이 끝나면 hover 효과(transform)가 동작하도록 클래스 제거
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      el.addEventListener('animationend', function (e) {
+        if (e.animationName === 'rise') el.classList.remove('reveal');
+      });
+    });
+    card.addEventListener('animationend', function (e) {
+      if (e.animationName === 'cardIn') card.style.animation = 'none';
+    });
+
+    if (reduce) return;
+
+    // 2) 카드 3D 틸트 (마우스 / 터치)
+    var MAX = 12;
+    function tilt(px, py) {
+      card.style.setProperty('--ry', ((px - .5) * MAX * 2).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', ((.5 - py) * MAX * 2).toFixed(2) + 'deg');
+      card.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+      card.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+    }
+    function reset() {
+      card.classList.remove('is-tilting');
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+    }
+    card.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      card.classList.add('is-tilting');
+      tilt((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+    });
+    card.addEventListener('pointerleave', reset);
+
+    // 3) 모바일 기울기 센서 (지원되는 경우)
+    if ('DeviceOrientationEvent' in window && matchMedia('(pointer: coarse)').matches) {
+      var enable = function () {
+        window.addEventListener('deviceorientation', function (e) {
+          if (e.beta == null) return;
+          var px = Math.max(0, Math.min(1, .5 + e.gamma / 60));
+          var py = Math.max(0, Math.min(1, .5 + (e.beta - 45) / 60));
+          card.classList.add('is-tilting');
+          tilt(px, py);
+        });
+      };
+      if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+        // iOS: 첫 터치 때 권한 요청
+        document.addEventListener('click', function ask() {
+          DeviceOrientationEvent.requestPermission().then(function (s) { if (s === 'granted') enable(); }).catch(function () {});
+          document.removeEventListener('click', ask);
+        });
+      } else {
+        enable();
+      }
+    }
+
+    // 4) 버튼 물결 + 마그네틱
+    document.querySelectorAll('.btn').forEach(function (btn) {
+      btn.addEventListener('pointerdown', function (e) {
+        var r = btn.getBoundingClientRect();
+        var rp = document.createElement('span');
+        rp.className = 'ripple';
+        rp.style.left = (e.clientX - r.left) + 'px';
+        rp.style.top = (e.clientY - r.top) + 'px';
+        btn.appendChild(rp);
+        rp.addEventListener('animationend', function () { rp.remove(); });
+      });
+      btn.addEventListener('pointermove', function (e) {
+        var r = btn.getBoundingClientRect();
+        btn.style.setProperty('--mx', ((e.clientX - r.left - r.width / 2) * .12).toFixed(1) + 'px');
+        btn.style.setProperty('--my', ((e.clientY - r.top - r.height / 2) * .25).toFixed(1) + 'px');
+      });
+      btn.addEventListener('pointerleave', function () {
+        btn.style.setProperty('--mx', '0px');
+        btn.style.setProperty('--my', '0px');
+      });
+    });
+  })();
+
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { t.classList.remove('show'); }, 2000);
+  }
+</script>
 <script>
   document.getElementById('saveContact').addEventListener('click', function () {
     var vcard = [
@@ -157,6 +381,7 @@
     a.click();
     a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    showToast('연락처 파일을 저장했어요');
   });
 </script>
 </body>
